@@ -150,8 +150,30 @@ const DEFAULT_CONTENT = {
     { label: "Research", url: "#research" },
     { label: "Projects", url: "#project" },
     { label: "Web Hosting Platform", url: "#web-hosting" },
-    { label: "Play Game", url: "https://cyberplaygame.netlify.app" }
+    { label: "Play Game", url: "https://cyberplaygame.netlify.app" },
+    { label: "My CV", url: "cv.html" }
   ],
+  cvEducation: [],
+  cvExperience: [],
+  cvProjects: [],
+  cvCertifications: [],
+  cvSkills: [],
+  cv: {
+    public: false,
+    name: "Abdurrahman",
+    headline: "Cybersecurity Student | Security Researcher",
+    summary: "Write a concise professional summary about your background, interests, and goals.",
+    email: "",
+    location: "",
+    website: "https://cyberalfa.netlify.app",
+    github: "https://github.com/vofbts765-spec",
+    linkedin: "",
+    education: [],
+    experience: [],
+    cvProjects: [],
+    certifications: [],
+    skills: []
+  },
   media: {
     logoUrl: "https://i.postimg.cc/gJLZN8H0/Whats-App-Image-2026-09-18-at-4-31-02-PM.jpg",
     profileUrl: "https://i.postimg.cc/rshDqw4v/My-Photo-Dp.jpg",
