@@ -57,6 +57,39 @@ const schemas = {
     { key: 'button', label: 'Link label' },
     { key: 'featured', label: 'Use large featured card', type: 'checkbox', full: true }
   ],
+  cvEducation: [
+    { key: 'degree', label: 'Degree / Program' },
+    { key: 'institution', label: 'Institution' },
+    { key: 'startDate', label: 'Start date' },
+    { key: 'endDate', label: 'End date / Present' },
+    { key: 'details', label: 'Details', type: 'textarea', full: true }
+  ],
+  cvExperience: [
+    { key: 'role', label: 'Role / Position' },
+    { key: 'organization', label: 'Organization / Lab' },
+    { key: 'startDate', label: 'Start date' },
+    { key: 'endDate', label: 'End date / Present' },
+    { key: 'details', label: 'Responsibilities / Research details', type: 'textarea', full: true }
+  ],
+  cvProjects: [
+    { key: 'title', label: 'Project title' },
+    { key: 'technologies', label: 'Technologies' },
+    { key: 'date', label: 'Date / Year' },
+    { key: 'url', label: 'Project URL', type: 'url' },
+    { key: 'details', label: 'Project description', type: 'textarea', full: true }
+  ],
+  cvCertifications: [
+    { key: 'title', label: 'Certification / Achievement' },
+    { key: 'issuer', label: 'Issuer' },
+    { key: 'date', label: 'Issue date / Year' },
+    { key: 'credentialUrl', label: 'Credential URL', type: 'url' },
+    { key: 'details', label: 'Details', type: 'textarea', full: true }
+  ],
+  cvSkills: [
+    { key: 'name', label: 'Skill' },
+    { key: 'level', label: 'Level / Context' },
+    { key: 'details', label: 'Description (optional)', type: 'textarea', full: true }
+  ],
   navLinks: [
     { key: 'label', label: 'Menu label' },
     { key: 'url', label: 'Destination (https:// or #section)', type: 'text' }
@@ -65,7 +98,7 @@ const schemas = {
 
 const collectionTitles = {
   qualifications: 'Qualification', skills: 'Skill', research: 'Research item',
-  projects: 'Project', navLinks: 'Menu link'
+  projects: 'Project', navLinks: 'Menu link', cvEducation: 'Education item', cvExperience: 'Experience item', cvProjects: 'CV project', cvCertifications: 'Certification', cvSkills: 'CV skill'
 };
 
 function setStatus(message, kind = '') {
@@ -142,6 +175,7 @@ function showPanel(name, remember = true) {
   panel.classList.remove('hidden');
   $$('.navbtn').forEach(button => button.classList.toggle('active', button.dataset.panel === name));
   if (schemas[name]) renderCollection(name);
+  if (name === 'cv') ['cvEducation','cvExperience','cvProjects','cvCertifications','cvSkills'].forEach(renderCollection);
   if (name === 'history') loadHistory();
   $('#backButton').disabled = name === 'overview' && panelStack.length === 0;
 }
@@ -245,7 +279,7 @@ function validateContent() {
   const urlFields = [
     ['githubUrl', content.githubUrl], ['linkedinUrl', content.linkedinUrl],
     ['feedbackUrl', content.feedbackUrl], ['toolkitUrl', content.toolkitUrl],
-    ['researchToolUrl', content.researchToolUrl], ['media.logoUrl', content.media?.logoUrl],
+    ['researchToolUrl', content.researchToolUrl], ['cv.website', content.cv?.website], ['cv.github', content.cv?.github], ['cv.linkedin', content.cv?.linkedin], ['media.logoUrl', content.media?.logoUrl],
     ['media.profileUrl', content.media?.profileUrl], ['media.backgroundVideoUrl', content.media?.backgroundVideoUrl]
   ];
   for (const [label, value] of urlFields) {
@@ -257,14 +291,18 @@ function validateContent() {
       throw new Error(`${label} must be a valid HTTPS URL.`);
     }
   }
+  if (content.cv?.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.cv.email)) throw new Error('CV contact email address does not look valid.');
   if (content.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.contactEmail)) {
     throw new Error('Contact email address does not look valid.');
   }
-  for (const collection of ['qualifications','skills','research','projects']) {
+  const requiredKeys = { cvEducation: 'degree', cvExperience: 'role', cvProjects: 'title', cvCertifications: 'title', cvSkills: 'name' };
+  for (const collection of ['qualifications','skills','research','projects','cvEducation','cvExperience','cvProjects','cvCertifications','cvSkills']) {
     for (const [index, item] of (content[collection] || []).entries()) {
-      if (!String(item.title || '').trim()) throw new Error(`${collectionTitles[collection]} ${index + 1} needs a title.`);
-      if (item.url) {
-        try { if (new URL(item.url).protocol !== 'https:') throw new Error(); }
+      const titleKey = requiredKeys[collection] || 'title';
+      if (!String(item[titleKey] || '').trim()) throw new Error(`${collectionTitles[collection]} ${index + 1} needs ${titleKey}.`);
+      for (const key of ['url', 'credentialUrl']) {
+        if (!item[key]) continue;
+        try { if (new URL(item[key]).protocol !== 'https:') throw new Error(); }
         catch { throw new Error(`${collectionTitles[collection]} ${index + 1} URL must use HTTPS.`); }
       }
     }
@@ -272,8 +310,15 @@ function validateContent() {
 }
 
 function getPayload() {
+  const snapshot = JSON.parse(JSON.stringify(content));
+  snapshot.cv = snapshot.cv || {};
+  snapshot.cv.education = snapshot.cvEducation || [];
+  snapshot.cv.experience = snapshot.cvExperience || [];
+  snapshot.cv.cvProjects = snapshot.cvProjects || [];
+  snapshot.cv.certifications = snapshot.cvCertifications || [];
+  snapshot.cv.skills = snapshot.cvSkills || [];
   return {
-    content: JSON.parse(JSON.stringify(content)),
+    content: snapshot,
     updatedAt: new Date().toISOString(),
     updatedBy: currentUser.uid,
     schemaVersion: 2
