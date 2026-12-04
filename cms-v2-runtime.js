@@ -332,6 +332,9 @@ import { DEFAULT_DESIGN_PROFILES } from './cms-v2-data.js';
       });
     }
 
+    const cvNavLink = $('.cv-nav-link');
+    if (cvNavLink) { cvNavLink.hidden = false; cvNavLink.setAttribute('href', 'cv.html'); }
+
     if (content.media && typeof content.media === 'object') {
       const logo = safeUrl(content.media.logoUrl);
       if (logo) $$('.nav-logo, #preloader-logo').forEach(img => img.setAttribute('src', logo));
