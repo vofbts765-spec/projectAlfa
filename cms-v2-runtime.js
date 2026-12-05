@@ -360,10 +360,12 @@ import { DEFAULT_DESIGN_PROFILES } from './cms-v2-data.js';
     }
   }
 
-  // Private preview bridge: only accept messages from the same site origin.
+  // Draft preview bridge: only accept messages from the known CMS GitHub Pages origin.
+  // This keeps the cross-site preview working without accepting messages from arbitrary websites.
+  const CMS_PREVIEW_ORIGIN = 'https://vofbts765-spec.github.io';
   let previewOverride = null;
   window.addEventListener('message', event => {
-    if (event.origin !== window.location.origin) return;
+    if (event.origin !== CMS_PREVIEW_ORIGIN || event.source !== window.parent) return;
     if (event.data && event.data.type === 'CYBERALFA_CMS_PREVIEW' && event.data.content) {
       previewOverride = event.data.content;
       applyContent(previewOverride);
