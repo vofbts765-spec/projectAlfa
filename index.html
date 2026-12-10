@@ -402,7 +402,161 @@ html {scroll-behavior: smooth;}
   transform: translateX(5px);
 }
 
-
+<style id="cyberalfa-alfa-home-feature-styles">
+/* ALFA identity feature — isolated styles; existing site styles remain untouched. */
+.alfa-home-feature {
+  --alfa-accent: #b7ff43;
+  --alfa-muted: #9aa6a6;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(62px, 8vw, 112px) clamp(22px, 7vw, 105px);
+  overflow: hidden;
+  border-top: 1px solid rgba(183,255,67,.13);
+  border-bottom: 1px solid rgba(183,255,67,.13);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(183,255,67,.075), transparent 34%),
+    linear-gradient(135deg, rgba(8,13,13,.84), rgba(5,7,8,.68));
+}
+.alfa-home-feature::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(42vw, 520px);
+  aspect-ratio: 1;
+  right: -10%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(183,255,67,.10);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(183,255,67,.018), 0 0 0 70px rgba(183,255,67,.012);
+  pointer-events: none;
+}
+.alfa-home-feature-inner { width: 100%; max-width: 1290px; margin: 0 auto; }
+.alfa-home-feature-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  color: var(--alfa-accent);
+  font: 10px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.alfa-home-feature-kicker::before {
+  content: "";
+  width: 7px; height: 7px; flex: 0 0 7px;
+  border-radius: 50%; background: var(--alfa-accent);
+  box-shadow: 0 0 12px rgba(183,255,67,.65);
+}
+.alfa-home-feature-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr);
+  gap: clamp(34px, 6vw, 88px);
+  align-items: center;
+}
+.alfa-home-feature-copy { min-width: 0; }
+.alfa-home-feature-label {
+  margin: 0 0 16px;
+  color: #7f8e8e;
+  font: 10px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.alfa-home-feature-title {
+  max-width: 760px;
+  margin: 0 0 24px;
+  color: #edf2ef;
+  font: 600 clamp(34px, 4.5vw, 64px)/1.02 "Space Grotesk", sans-serif;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.alfa-home-feature-title em { color: var(--alfa-accent); font-style: normal; }
+.alfa-home-feature-copy p {
+  max-width: 700px;
+  margin: 0 0 17px;
+  color: #aebaba;
+  font: 400 clamp(14px, 1.25vw, 16px)/1.85 "Space Grotesk", sans-serif;
+}
+.alfa-home-feature-copy p.alfa-home-feature-longview { color: #879494; }
+.alfa-home-feature-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.alfa-home-feature-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+  min-height: 48px; padding: 13px 19px;
+  color: #071006; background: var(--alfa-accent);
+  border: 1px solid var(--alfa-accent); border-radius: 3px;
+  font: 600 11px/1.3 "JetBrains Mono", monospace;
+  letter-spacing: .07em; text-decoration: none; text-transform: uppercase;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.alfa-home-feature-link:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(183,255,67,.17); }
+.alfa-home-feature-link span { font-size: 16px; transition: transform .2s ease; }
+.alfa-home-feature-link:hover span { transform: translate(2px,-2px); }
+.alfa-home-feature-note {
+  display: block; margin-top: 15px; color: #687575;
+  font: 9px/1.6 "JetBrains Mono", monospace; letter-spacing: .06em;
+}
+.alfa-home-feature-card {
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid rgba(183,255,67,.17);
+  background: linear-gradient(150deg, rgba(12,18,18,.94), rgba(5,8,9,.92));
+  box-shadow: 0 24px 65px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.025);
+}
+.alfa-home-feature-card-head, .alfa-home-feature-card-foot {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  color: #6f7d7d; font: 9px/1.5 "JetBrains Mono", monospace;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.alfa-home-feature-card-head { padding-bottom: 17px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.alfa-home-feature-card-head strong { color: var(--alfa-accent); font-weight: 500; }
+.alfa-home-feature-letters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.alfa-home-feature-letter {
+  display: flex; align-items: flex-start; gap: 13px;
+  min-width: 0; padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.alfa-home-feature-letter:nth-last-child(-n+2) { border-bottom: 0; }
+.alfa-home-feature-letter > span {
+  flex: 0 0 34px; color: var(--alfa-accent);
+  font: 500 32px/.95 "Space Grotesk", sans-serif;
+}
+.alfa-home-feature-letter strong {
+  display: block; margin: 1px 0 6px; color: #e7eeea;
+  font: 600 13px/1.3 "Space Grotesk", sans-serif;
+}
+.alfa-home-feature-letter small {
+  display: block; color: #829090;
+  font: 400 11px/1.55 "Space Grotesk", sans-serif;
+}
+.alfa-home-feature-card-foot { padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); color: #9aa6a6; }
+.alfa-home-feature-card-foot span:last-child { color: var(--alfa-accent); text-align: right; }
+@media (max-width: 900px) {
+  .alfa-home-feature { padding: 64px clamp(24px, 5vw, 46px); }
+  .alfa-home-feature-layout { grid-template-columns: minmax(0,1fr); gap: 34px; }
+  .alfa-home-feature-copy { max-width: 760px; }
+  .alfa-home-feature-card { max-width: 760px; }
+}
+@media (max-width: 560px) {
+  .alfa-home-feature { padding: 52px 19px; }
+  .alfa-home-feature-kicker { margin-bottom: 22px; font-size: 9px; letter-spacing: .11em; }
+  .alfa-home-feature-title { font-size: clamp(32px, 10vw, 44px); line-height: 1.04; }
+  .alfa-home-feature-copy p { font-size: 14px; line-height: 1.75; }
+  .alfa-home-feature-actions { display: grid; grid-template-columns: 1fr; }
+  .alfa-home-feature-link { width: 100%; }
+  .alfa-home-feature-card { padding: 18px; }
+  .alfa-home-feature-letters { gap: 0 12px; }
+  .alfa-home-feature-letter { gap: 9px; padding: 18px 0; }
+  .alfa-home-feature-letter > span { flex-basis: 27px; font-size: 28px; }
+  .alfa-home-feature-letter strong { font-size: 12px; }
+  .alfa-home-feature-letter small { font-size: 10px; }
+  .alfa-home-feature-card-foot { font-size: 8px; letter-spacing: .07em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alfa-home-feature-link, .alfa-home-feature-link span { transition: none; }
+}
 
 
 </style>
@@ -875,6 +1029,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<section id="alfa-initiative" class="alfa-home-feature" aria-labelledby="alfa-home-title">
+          <div class="alfa-home-feature-inner">
+            <div class="alfa-home-feature-kicker">CyberAlfa / Research Initiative</div>
+            <div class="alfa-home-feature-layout">
+              <div class="alfa-home-feature-copy">
+                <div class="alfa-home-feature-label">The idea behind the name</div>
+                <h2 class="alfa-home-feature-title" id="alfa-home-title">A name for the work <em>beneath the surface.</em></h2>
+                <p>CyberAlfa’s research identity is ALFA: <strong>Advanced Low-level Flaw Analysis.</strong> The name points to a way of working: understand how software behaves, look closely at the assumptions beneath it, and examine weaknesses with care.</p>
+                <p>The research focus includes vulnerability discovery, reverse engineering, software analysis and controlled exploit research. The aim is to turn careful technical work into findings that can be explained, reviewed and used to improve security.</p>
+                <p class="alfa-home-feature-longview">The longer direction is to grow this initiative into a dedicated security research organization and, when the work and capability support it, a security company. That future should be built on evidence and useful work—not on claims made ahead of time.</p>
+                <div class="alfa-home-feature-actions">
+                  <a class="alfa-home-feature-link" href="https://cyberalfa.netlify.app/alfa-vision/" aria-label="Explore the CyberAlfa ALFA vision page">Explore Our Vision <span aria-hidden="true">↗</span></a>
+                </div>
+                <small class="alfa-home-feature-note">RESEARCH-LED&nbsp; / &nbsp;EVIDENCE-BASED&nbsp; / &nbsp;RESPONSIBLE BY DESIGN</small>
+              </div>
+              <aside class="alfa-home-feature-card" aria-label="Meaning of ALFA">
+                <div class="alfa-home-feature-card-head"><span>ALFA / 01</span><strong>Research identity</strong></div>
+                <div class="alfa-home-feature-letters">
+                  <div class="alfa-home-feature-letter"><span>A</span><div><strong>Advanced</strong><small>Looking beyond the obvious.</small></div></div>
+                  <div class="alfa-home-feature-letter"><span>L</span><div><strong>Low-level</strong><small>Understanding what sits beneath the interface.</small></div></div>
+                  <div class="alfa-home-feature-letter"><span>F</span><div><strong>Flaw</strong><small>Finding and understanding software weaknesses.</small></div></div>
+                  <div class="alfa-home-feature-letter"><span>A</span><div><strong>Analysis</strong><small>Following evidence, context and responsible reporting.</small></div></div>
+                </div>
+                <div class="alfa-home-feature-card-foot"><span>CYBERALFA</span><span>SECURITY RESEARCH</span></div>
+              </aside>
+            </div>
+          </div>
+        </section>
 
 
 
